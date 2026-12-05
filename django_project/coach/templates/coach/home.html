@@ -1,0 +1,51 @@
+{% extends 'coach/base.html' %}
+{% load static %}
+{% block title %}Home{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="hero-text">
+    <p class="eyebrow">Exercise posture corrector</p>
+    <h1>Stand tall. Lift right. <span class="grad">Move better.</span></h1>
+    <p>Learn the correct form for every exercise, spot your common mistakes, and track your posture improving day after day.</p>
+    <div class="hero-actions">
+      <a class="btn" href="{% url 'exercise_list' %}">Browse exercises</a>
+      {% if user.is_authenticated %}
+        <a class="btn btn-outline" href="{% url 'checkin_create' %}">Log a check-in</a>
+      {% else %}
+        <a class="btn btn-outline" href="{% url 'signup' %}">Join free</a>
+      {% endif %}
+    </div>
+  </div>
+  <div class="hero-card">
+    <h3>&#128161; Today's posture tip</h3>
+    <p id="daily-tip" class="tip">Loading tip...</p>
+  </div>
+</section>
+
+<section class="stats">
+  <div class="stat"><strong>{{ exercise_count }}</strong><span>Exercises</span></div>
+  <div class="stat"><strong>{{ checkin_count }}</strong><span>Check-ins logged</span></div>
+  <div class="stat"><strong>{{ user_count }}</strong><span>Members</span></div>
+</section>
+
+<h2 class="section-title">Featured exercises</h2>
+<div class="grid">
+  {% for ex in featured %}
+    {% include 'coach/_exercise_card.html' %}
+  {% empty %}
+    <p class="muted">No exercises yet. Run <code>python manage.py seed_exercises</code> to add samples.</p>
+  {% endfor %}
+</div>
+
+<section class="timer-box">
+  <div>
+    <h2>&#9201; Stretch break timer</h2>
+    <p>Sitting too long? Take a 5-minute break: roll your shoulders, stand up, walk around.</p>
+  </div>
+  <div class="timer">
+    <div id="timer-display" class="timer-display">05:00</div>
+    <button id="timer-start" class="btn btn-small" type="button">Start</button>
+    <button id="timer-reset" class="btn btn-small btn-outline" type="button">Reset</button>
+  </div>
+</section>
+{% endblock %}

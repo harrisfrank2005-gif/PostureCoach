@@ -1,0 +1,13 @@
+<article class="card">
+  <a href="{{ ex.get_absolute_url }}" class="card-img">
+    {% if ex.image %}<img src="{{ ex.image.url }}" alt="Correct {{ ex.name }} posture" loading="lazy">
+    {% else %}<div class="no-img">No image</div>{% endif %}
+  </a>
+  <div class="card-body">
+    <span class="badge">{{ ex.get_category_display }}</span>
+    <span class="badge badge-alt">{{ ex.difficulty }}</span>
+    <h3><a href="{{ ex.get_absolute_url }}">{{ ex.name }}</a></h3>
+    <p>{{ ex.description|truncatechars:100 }}</p>
+    <a class="link" href="{{ ex.get_absolute_url }}">Learn correct form &rarr;</a>
+  </div>
+</article>

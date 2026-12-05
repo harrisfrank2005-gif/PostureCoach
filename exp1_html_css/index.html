@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PostureCoach | Exercise Posture Corrector</title>
+  <meta name="description" content="Learn the correct posture for popular exercises and fix common mistakes.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <header class="nav">
+    <a class="brand" href="#home">&#127947; Posture<span>Coach</span></a>
+    <nav class="nav-links">
+      <a href="#home">Home</a>
+      <a href="#exercises">Exercises</a>
+      <a href="#compare">Right vs Wrong</a>
+      <a href="#watch">Watch</a>
+      <a href="#tips">Tips</a>
+      <a href="#contact" class="btn btn-small">Contact</a>
+    </nav>
+  </header>
+
+  <main class="container">
+
+    <!-- HERO -->
+    <section id="home" class="hero">
+      <div class="hero-text">
+        <p class="eyebrow">Exercise posture corrector</p>
+        <h1>Stand tall. Lift right. <span class="grad">Move better.</span></h1>
+        <p>Learn the correct form for every exercise, spot your common mistakes, and protect your back, neck and knees.</p>
+        <div class="hero-actions">
+          <a class="btn" href="#exercises">Explore exercises</a>
+          <a class="btn btn-outline" href="#watch">Watch demos</a>
+        </div>
+      </div>
+      <div class="hero-card">
+        <h3>&#128161; Posture tip</h3>
+        <p class="tip">Keep your ears stacked over your shoulders, not out in front of them.</p>
+      </div>
+    </section>
+
+    <!-- STATS -->
+    <section class="stats">
+      <div class="stat"><strong>5</strong><span>Exercises covered</span></div>
+      <div class="stat"><strong>10</strong><span>Common mistakes explained</span></div>
+      <div class="stat"><strong>100%</strong><span>Free to learn</span></div>
+    </section>
+
+    <!-- EXERCISE CARDS -->
+    <section id="exercises">
+      <h2 class="section-title">Exercise library</h2>
+      <div class="grid">
+        <article class="card">
+          <div class="card-img"><img src="images/squat_correct.png" alt="Correct squat posture"></div>
+          <div class="card-body"><span class="badge">Strength</span> <span class="badge badge-alt">Beginner</span>
+            <h3>Bodyweight Squat</h3><p>Keep your chest up and push your hips back. Knees track over toes.</p></div>
+        </article>
+        <article class="card">
+          <div class="card-img"><img src="images/plank_correct.png" alt="Correct plank posture"></div>
+          <div class="card-body"><span class="badge">Core</span> <span class="badge badge-alt">Beginner</span>
+            <h3>Forearm Plank</h3><p>One straight line from head to heels. Brace your abs and squeeze your glutes.</p></div>
+        </article>
+        <article class="card">
+          <div class="card-img"><img src="images/deadlift_correct.png" alt="Correct deadlift posture"></div>
+          <div class="card-body"><span class="badge">Strength</span> <span class="badge badge-alt">Intermediate</span>
+            <h3>Hip Hinge Deadlift</h3><p>Hinge at the hips with a flat back and the bar close to your shins.</p></div>
+        </article>
+        <article class="card">
+          <div class="card-img"><img src="images/sitting_correct.png" alt="Correct desk sitting posture"></div>
+          <div class="card-body"><span class="badge">Desk</span> <span class="badge badge-alt">Beginner</span>
+            <h3>Desk Sitting Posture</h3><p>Back supported, feet flat, and the screen at eye level.</p></div>
+        </article>
+        <article class="card">
+          <div class="card-img"><img src="images/standing_correct.png" alt="Correct standing posture"></div>
+          <div class="card-body"><span class="badge">Mobility</span> <span class="badge badge-alt">Beginner</span>
+            <h3>Standing Posture Reset</h3><p>Use the wall test: heels, hips, shoulders and head lightly touching the wall.</p></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- CORRECT VS INCORRECT -->
+    <section id="compare">
+      <h2 class="section-title">Right vs wrong: the squat</h2>
+      <div class="compare">
+        <figure class="bad"><img src="images/squat_incorrect.png" alt="Incorrect squat"><figcaption>&#10060; Rounded back, leaning forward</figcaption></figure>
+        <figure class="good"><img src="images/squat_correct.png" alt="Correct squat"><figcaption>&#9989; Neutral spine, chest up</figcaption></figure>
+      </div>
+      <div class="two-col">
+        <div class="panel panel-bad"><h2>Common mistakes</h2>
+          <ul><li>Rounding the lower back</li><li>Heels lifting off the floor</li><li>Knees collapsing inwards</li></ul></div>
+        <div class="panel panel-good"><h2>How to fix it</h2>
+          <ul><li>Chest proud, eyes forward</li><li>Push the floor away with your whole foot</li><li>Push knees out over your toes</li></ul></div>
+      </div>
+    </section>
+
+    <!-- VIDEO + ANIMATION -->
+    <section id="watch">
+      <h2 class="section-title">Watch &amp; learn</h2>
+      <div class="media">
+        <!-- Option 1: your own video. Put demo.mp4 inside the videos/ folder. -->
+        <video class="video" controls preload="metadata" poster="images/squat_correct.png">
+          <source src="videos/demo.mp4" type="video/mp4">
+          Your browser does not support the video tag.
+        </video>
+        <!-- Option 2: YouTube embed. Replace VIDEO_ID with a real ID, then uncomment.
+        <div class="video-wrap"><iframe src="https://www.youtube.com/embed/VIDEO_ID" title="Posture demo" allowfullscreen></iframe></div>
+        -->
+        <!-- Animated correction demo (works with no extra files) -->
+        <figure class="gif">
+          <img src="images/plank_demo.gif" alt="Animated plank correction">
+          <figcaption>Plank: from sagging hips to a straight line</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- TIPS TABLE -->
+    <section id="tips">
+      <h2 class="section-title">Quick fix cheat sheet</h2>
+      <div class="table-wrap">
+        <table class="table">
+          <thead><tr><th>Problem</th><th>Where you see it</th><th>Quick fix</th></tr></thead>
+          <tbody>
+            <tr><td>Rounded back</td><td>Squat, deadlift</td><td>Chest up, brace your core, hinge at the hips</td></tr>
+            <tr><td>Forward head</td><td>Desk work, phone use</td><td>Raise the screen, tuck your chin</td></tr>
+            <tr><td>Sagging hips</td><td>Plank</td><td>Squeeze glutes, tilt pelvis slightly</td></tr>
+            <tr><td>Knees caving in</td><td>Squat, lunge</td><td>Push knees out over your toes</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+      <h2 class="section-title">Get in touch</h2>
+      <div class="contact-grid">
+        <div class="panel"><h2>Questions about your form?</h2>
+          <p>Send us a message and we'll suggest an exercise plan to match your goals.</p>
+          <p>&#128231; hello@posturecoach.example</p></div>
+        <form class="form-box" action="#" method="post" style="margin:0;max-width:none">
+          <p><label for="name">Name</label><input id="name" type="text" placeholder="Your name"></p>
+          <p><label for="email">Email</label><input id="email" type="email" placeholder="you@example.com"></p>
+          <p><label for="msg">Message</label><textarea id="msg" rows="4" placeholder="Tell us about your posture problem"></textarea></p>
+          <button class="btn" type="submit">Send</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer"><p>PostureCoach &middot; Experiment 1: HTML &amp; CSS</p></footer>
+</body>
+</html>

@@ -1,0 +1,14 @@
+{% extends 'coach/base.html' %}
+{% block title %}Login{% endblock %}
+{% block content %}
+<div class="form-box">
+  <h1>Welcome back</h1>
+  <form method="post" novalidate>
+    {% csrf_token %}
+    {{ form.as_p }}
+    {% if request.GET.next %}<input type="hidden" name="next" value="{{ request.GET.next }}">{% endif %}
+    <button class="btn" type="submit">Log in</button>
+  </form>
+  <p class="muted">New here? <a href="{% url 'signup' %}">Create an account</a></p>
+</div>
+{% endblock %}

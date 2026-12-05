@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Posture Check-in Form | Form Validation</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body { background: linear-gradient(135deg, var(--navy), #1c3f7a); min-height: 100vh; }
+    .form-box { margin-top: 30px; max-width: 560px; }
+    .strength { height: 8px; border-radius: 99px; background: #e3e9f2; overflow: hidden; margin-top: 6px; }
+    .strength span { display: block; height: 100%; width: 0; transition: width .3s, background .3s; }
+    .success-box { display: none; background: #d9f6ef; border-left: 6px solid var(--teal); padding: 16px 20px; border-radius: 12px; margin-bottom: 16px; }
+    .counter { float: right; font-weight: 400; color: var(--muted); font-size: .85rem; }
+    .checkbox-row { display: flex; gap: 10px; align-items: center; }
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <a class="brand" href="#">&#127947; Posture<span>Coach</span></a>
+    <nav class="nav-links"><a href="../exp1_html_css/index.html">&larr; Back to home page</a></nav>
+  </header>
+
+  <div class="form-box">
+    <h1>Join &amp; log your first check-in</h1>
+    <div id="success" class="success-box">&#9989; All fields are valid. Form submitted successfully!</div>
+
+    <form id="checkinForm" novalidate>
+      <p><label for="fullname">Full name</label>
+        <input type="text" id="fullname" placeholder="e.g. Asha Kumar"><small class="error"></small></p>
+
+      <p><label for="email">Email</label>
+        <input type="email" id="email" placeholder="you@example.com"><small class="error"></small></p>
+
+      <p><label for="phone">Mobile number</label>
+        <input type="tel" id="phone" placeholder="10-digit number" maxlength="10"><small class="error"></small></p>
+
+      <p><label for="age">Age</label>
+        <input type="number" id="age" placeholder="12 to 90"><small class="error"></small></p>
+
+      <p><label for="exercise">Exercise you want to improve</label>
+        <select id="exercise">
+          <option value="">-- Select --</option>
+          <option>Bodyweight Squat</option><option>Forearm Plank</option>
+          <option>Hip Hinge Deadlift</option><option>Desk Sitting Posture</option><option>Standing Posture Reset</option>
+        </select><small class="error"></small></p>
+
+      <p><label for="rating">Current posture rating (1-10)</label>
+        <input type="number" id="rating" min="1" max="10"><small class="error"></small></p>
+
+      <p><label for="password">Password</label>
+        <input type="password" id="password" placeholder="Min 8 chars, letter + number">
+        <span class="strength"><span id="strengthBar"></span></span>
+        <small class="error"></small></p>
+
+      <p><label for="confirm">Confirm password</label>
+        <input type="password" id="confirm"><small class="error"></small></p>
+
+      <p><label for="notes">Notes <span class="counter" id="counter">0 / 200</span></label>
+        <textarea id="notes" rows="3" maxlength="200" placeholder="Anything about your posture?"></textarea>
+        <small class="error"></small></p>
+
+      <p><span class="checkbox-row"><input type="checkbox" id="terms"><label for="terms" style="margin:0">I agree to the terms</label></span>
+        <small class="error"></small></p>
+
+      <button class="btn" type="submit">Submit</button>
+      <button class="btn btn-outline" type="reset" id="resetBtn">Reset</button>
+    </form>
+  </div>
+
+  <script src="validate.js"></script>
+</body>
+</html>

@@ -1,0 +1,40 @@
+{% extends 'coach/base.html' %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<h1>Your progress, {{ user.username }}</h1>
+{% if total %}
+<section class="stats">
+  <div class="stat"><strong>{{ total }}</strong><span>Check-ins</span></div>
+  <div class="stat"><strong>{{ average }}/10</strong><span>Average posture rating</span></div>
+  <div class="stat"><strong>{{ top_issue|default:"None" }}</strong><span>Most common issue</span></div>
+</section>
+<div class="two-col">
+  <section class="panel"><h2>Last 10 check-ins</h2><canvas id="trendChart"></canvas></section>
+  <section class="panel"><h2>Average by exercise</h2><canvas id="exerciseChart"></canvas></section>
+</div>
+{{ chart_data|json_script:"chart-data" }}
+{% else %}
+<div class="empty"><p>No data yet. Log a few check-ins to see your charts.</p>
+<a class="btn" href="{% url 'checkin_create' %}">Log a check-in</a></div>
+{% endif %}
+{% endblock %}
+{% block extra_js %}
+{% if total %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+  const data = JSON.parse(document.getElementById('chart-data').textContent);
+  new Chart(document.getElementById('trendChart'), {
+    type: 'line',
+    data: { labels: data.labels, datasets: [{ label: 'Posture rating', data: data.ratings,
+      borderColor: '#00c2a8', backgroundColor: 'rgba(0,194,168,.2)', fill: true, tension: .3 }] },
+    options: { scales: { y: { min: 0, max: 10 } } }
+  });
+  new Chart(document.getElementById('exerciseChart'), {
+    type: 'bar',
+    data: { labels: data.ex_labels, datasets: [{ label: 'Average rating', data: data.ex_avgs,
+      backgroundColor: ['#ff7a1a', '#00c2a8', '#5b8cff', '#ff5a7a', '#b66bff'] }] },
+    options: { scales: { y: { min: 0, max: 10 } } }
+  });
+</script>
+{% endif %}
+{% endblock %}

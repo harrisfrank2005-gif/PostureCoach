@@ -1,0 +1,29 @@
+{% extends 'coach/base.html' %}
+{% block title %}Exercises{% endblock %}
+{% block content %}
+<div class="page-head">
+  <h1>Exercise library</h1>
+  {% if user.is_authenticated %}<a class="btn" href="{% url 'exercise_create' %}">+ Add exercise</a>{% endif %}
+</div>
+
+<form method="get" class="filter-bar">
+  <input type="text" name="q" value="{{ q }}" placeholder="Search exercises...">
+  <select name="category">
+    <option value="">All categories</option>
+    {% for value, label in categories %}
+      <option value="{{ value }}" {% if value == category %}selected{% endif %}>{{ label }}</option>
+    {% endfor %}
+  </select>
+  <button class="btn" type="submit">Filter</button>
+  <a class="btn btn-outline" href="{% url 'exercise_list' %}">Reset</a>
+</form>
+
+<div class="grid">
+  {% for ex in page_obj %}
+    {% include 'coach/_exercise_card.html' %}
+  {% empty %}
+    <p class="muted">No exercises match your search.</p>
+  {% endfor %}
+</div>
+{% include 'coach/_pagination.html' %}
+{% endblock %}

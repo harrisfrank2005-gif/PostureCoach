@@ -1,0 +1,10 @@
+venv/
+.venv/
+__pycache__/
+*.pyc
+db.sqlite3
+django_project/media/
+django_project/staticfiles/
+.env
+.vscode/
+.idea/

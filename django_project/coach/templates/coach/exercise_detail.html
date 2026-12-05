@@ -1,0 +1,59 @@
+{% extends 'coach/base.html' %}
+{% block title %}{{ exercise.name }}{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <span class="badge">{{ exercise.get_category_display }}</span>
+    <span class="badge badge-alt">{{ exercise.difficulty }}</span>
+    <h1>{{ exercise.name }}</h1>
+  </div>
+  <div class="actions">
+    {% if user.is_authenticated %}<a class="btn" href="{% url 'checkin_create' %}?exercise={{ exercise.pk }}">Log a check-in</a>{% endif %}
+    {% if can_edit %}
+      <a class="btn btn-outline" href="{% url 'exercise_update' exercise.pk %}">Edit</a>
+      <a class="btn btn-danger" href="{% url 'exercise_delete' exercise.pk %}">Delete</a>
+    {% endif %}
+  </div>
+</div>
+
+<p class="lead">{{ exercise.description }}</p>
+{% if stats.n %}<p class="muted">Community average posture rating: <strong>{{ stats.avg|floatformat:1 }}/10</strong> from {{ stats.n }} check-in{{ stats.n|pluralize }}.</p>{% endif %}
+
+<div class="compare">
+  <figure class="good">
+    {% if exercise.image %}<img src="{{ exercise.image.url }}" alt="Correct form">{% endif %}
+    <figcaption>&#9989; Correct form</figcaption>
+  </figure>
+  <figure class="bad">
+    {% if exercise.image_incorrect %}<img src="{{ exercise.image_incorrect.url }}" alt="Incorrect form">{% endif %}
+    <figcaption>&#10060; Common mistake</figcaption>
+  </figure>
+</div>
+
+<div class="two-col">
+  <section class="panel panel-bad">
+    <h2>Common mistakes</h2>
+    <ul>{% for m in exercise.mistakes_list %}<li>{{ m }}</li>{% endfor %}</ul>
+  </section>
+  <section class="panel panel-good">
+    <h2>How to fix it</h2>
+    <ul>{% for t in exercise.tips_list %}<li>{{ t }}</li>{% endfor %}</ul>
+  </section>
+</div>
+
+<h2 class="section-title">Watch &amp; learn</h2>
+<div class="media">
+  {% if exercise.embed_url %}
+    <div class="video-wrap"><iframe src="{{ exercise.embed_url }}" title="{{ exercise.name }} video" allowfullscreen loading="lazy"></iframe></div>
+  {% elif exercise.video_file %}
+    <video controls preload="metadata" class="video"><source src="{{ exercise.video_file.url }}">Your browser does not support video.</video>
+  {% endif %}
+  {% if exercise.animation %}
+    <figure class="gif"><img src="{{ exercise.animation.url }}" alt="Animated posture correction"><figcaption>Posture correction animation</figcaption></figure>
+  {% endif %}
+  {% if not exercise.embed_url and not exercise.video_file and not exercise.animation %}
+    <p class="muted">No video yet.{% if can_edit %} Edit this exercise to add a YouTube link or upload a video.{% endif %}</p>
+  {% endif %}
+</div>
+<p><a class="link" href="{% url 'exercise_list' %}">&larr; Back to all exercises</a></p>
+{% endblock %}

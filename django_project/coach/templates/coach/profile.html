@@ -1,0 +1,24 @@
+{% extends 'coach/base.html' %}
+{% block title %}My Profile{% endblock %}
+{% block content %}
+<div class="profile">
+  <div class="profile-card">
+    {% if profile.photo %}<img class="profile-photo" src="{{ profile.photo.url }}" alt="Profile photo">
+    {% else %}<div class="profile-photo placeholder">{{ user.username|slice:":1"|upper }}</div>{% endif %}
+    <h2>{{ user.username }}</h2>
+    <p class="muted">{{ user.email }}</p>
+    <span class="badge">{{ profile.level }}</span>
+    {% if profile.goal %}<p>&#127919; {{ profile.goal }}</p>{% endif %}
+    <p><strong>{{ checkin_total }}</strong> check-ins logged</p>
+  </div>
+  <div class="form-box">
+    <h1>Edit profile</h1>
+    <form method="post" enctype="multipart/form-data" novalidate>
+      {% csrf_token %}
+      {{ form.as_p }}
+      <button class="btn" type="submit">Save changes</button>
+    </form>
+    <p class="muted">Photo: JPG or PNG, up to 2 MB.</p>
+  </div>
+</div>
+{% endblock %}
